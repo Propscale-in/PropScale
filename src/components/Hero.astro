@@ -1,0 +1,374 @@
+
+---
+const heroImage = "/images/hero.png";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+
+    <img
+        src={heroImage}
+        alt=""
+        class="hero__background"
+        width="1376"
+        height="768"
+        loading="eager"
+        fetchpriority="high"
+    />
+
+    <div class="hero__overlay"></div>
+
+    <div class="site-shell hero__inner">
+
+        <div class="hero__content">
+
+            <p class="hero__eyebrow">
+                Real Estate Marketing & Growth Partner
+            </p>
+
+            <h1 id="hero-title" class="hero__heading">
+                Building Brands.
+                <span>Scaling Real Estate.</span>
+            </h1>
+
+            <p class="hero__description">
+                We help real estate developers, builders and property
+                brands accelerate growth through intelligent marketing,
+                powerful digital experiences and performance-driven
+                lead generation.
+            </p>
+
+            <div class="hero__actions">
+
+                <a href="/contact" class="hero__btn hero__btn--primary">
+                    Scale Your Business
+                 
+                </a>
+
+                <a href="/services" class="hero__btn hero__btn--secondary">
+                    Explore Our Services
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero__bottom">
+
+            <p>Marketing • Growth • Impact</p>
+
+            <a href="#after-hero">
+                Scroll to explore
+                <span>↓</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div id="after-hero"></div>
+
+<style>
+
+    .hero {
+        position: relative;
+        width: 100%;
+        min-height: clamp(620px, 79svh, 840px);
+        display: flex;
+        overflow: hidden;
+        isolation: isolate;
+        background: #0B0D10;
+        color: #FFFFFF;
+    }
+
+    /* Background Image */
+
+    .hero__background {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: -2;
+    }
+
+    /* Premium Dark Gradient */
+
+    .hero__overlay {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(8, 13, 18, 0.86) 0%,
+                rgba(8, 13, 18, 0.67) 35%,
+                rgba(8, 13, 18, 0.21) 76%,
+                rgba(8, 13, 18, 0.12) 100%
+            ),
+            linear-gradient(
+                0deg,
+                rgba(8, 13, 18, 0.66) 0%,
+                transparent 34%
+            );
+    }
+
+    /* Main Container */
+
+    .hero__inner {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 100px 135px;
+    }
+
+    .hero__content {
+        max-width: 760px;
+        animation: heroReveal 0.8s ease-out both;
+    }
+
+    /* Eyebrow */
+
+    .hero__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 32px;
+        font-family: var(--font-body);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-secondary);
+    }
+
+    .hero__eyebrow::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        flex-shrink: 0;
+        background: var(--color-secondary);
+    }
+
+    /* Heading */
+
+    .hero__heading {
+        font-family: var(--font-heading);
+        font-size: clamp(40px, 4.4vw, 70px);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        color: #FFFFFF;
+        margin: 0;
+    }
+
+    .hero__heading span {
+        display: block;
+        color: var(--color-secondary);
+    }
+
+    /* Description */
+
+    .hero__description {
+        max-width: 690px;
+        font-family: var(--font-body);
+        font-size: clamp(14px, 1.2vw, 18px);
+        font-weight: 300;
+        line-height: 1.7;
+        color: #E0E2E6;
+        margin: 30px 0 40px;
+    }
+
+    /* Buttons */
+
+    .hero__actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .hero__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .hero__btn--primary {
+        background: var(--color-secondary);
+        color: var(--color-primary);
+    }
+
+    .hero__btn--primary:hover {
+        background: #D6B574;
+    }
+
+    .hero__btn--secondary {
+        background: rgba(16, 19, 24, 0.16);
+        border-color: rgba(255, 255, 255, 0.35);
+        color: #FFFFFF;
+    }
+
+    .hero__btn--secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #FFFFFF;
+    }
+
+    .hero__btn span {
+        transition: transform 0.3s ease;
+    }
+
+    .hero__btn:hover span {
+        transform: translateX(4px);
+    }
+
+    /* Bottom Strip */
+
+    .hero__bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 23px 0 32px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        color: #E0E2E6;
+    }
+
+    .hero__bottom a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .hero__bottom a:hover {
+        color: var(--color-secondary);
+    }
+
+    #after-hero {
+        scroll-margin-top: 84px;
+    }
+
+    /* Entrance Animation */
+
+    @keyframes heroReveal {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Mobile Responsive */
+
+    @media (max-width: 767px) {
+
+        .hero {
+            min-height: max(610px, 82svh);
+        }
+
+        .hero__background {
+            object-position: 55% center;
+        }
+
+        .hero__inner {
+            padding-block: 68px 120px;
+        }
+
+        .hero__overlay {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 13, 18, 0.85),
+                    rgba(8, 13, 18, 0.35)
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(8, 13, 18, 0.85),
+                    transparent 46%
+                );
+        }
+
+        .hero__eyebrow {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            margin-bottom: 25px;
+            gap: 8px;
+        }
+
+        .hero__eyebrow::before {
+            width: 20px;
+        }
+
+        .hero__heading {
+            font-size: clamp(35px, 8.4vw, 48px);
+        }
+
+        .hero__description {
+            font-size: 15px;
+            margin: 24px 0 30px;
+        }
+
+        .hero__actions {
+            gap: 12px;
+        }
+
+        .hero__btn {
+            padding: 12px 18px;
+            min-height: 48px;
+            font-size: 13px;
+        }
+
+        .hero__bottom {
+            font-size: 11px;
+            padding: 17px 0 24px;
+        }
+    }
+
+    @media (max-width: 400px) {
+
+        .hero__actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .hero__content {
+            animation: none;
+        }
+
+        .hero__btn,
+        .hero__btn span {
+            transition: none;
+        }
+    }
+
+</style>

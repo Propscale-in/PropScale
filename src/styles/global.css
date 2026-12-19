@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: #101318;
+  --color-secondary: #C39B53;
+  --color-gold-hover: #A67C38;
+  --color-background: #FFFFFF;
+  --color-background-alt: #F8F5EF;
+  --color-heading: #101318;
+  --color-description: #60646C;
+  --color-border: #E5DED2;
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --container-width: 1260px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-background); color: var(--color-heading); font: 400 16px/1.6 var(--font-body); }
+h1,h2,h3,h4 { font-family: var(--font-heading); line-height: 1.25; margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+img { max-width: 100%; display: block; }
+.site-shell { width: min(var(--container-width), calc(100% - 64px)); margin-inline: auto; }
+.gold-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border: 1px solid transparent; border-radius: 8px; font: 600 14px/1.4 var(--font-body); background: var(--color-secondary); color: var(--color-primary); white-space: nowrap; transition: background .2s; }
+.gold-button:hover { background: var(--color-gold-hover); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 4px; }
+@media(max-width: 767px) { .site-shell { width: calc(100% - 40px); } }
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

@@ -1,0 +1,107 @@
+---
+import { company, services, industries, social } from '../data/navigation';
+const columns = [
+  { title: 'Company', links: company },
+  { title: 'Services', links: services },
+  { title: 'Industries', links: industries },
+];
+const legal = [
+  ['Privacy Policy', '/privacy-policy'],
+  ['Terms & Conditions', '/terms-and-conditions'],
+  ['Cookie Policy', '/cookie-policy'],
+  ['Sitemap', '/sitemap'],
+];
+---
+<footer class="site-footer">
+  <div class="site-shell">
+    <div class="footer-cta">
+      <h2>Ready to Scale Your Real Estate Business?</h2>
+      <a href="/contact" class="gold-button">Let's Talk ></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="PropScale home">
+          <img src="/images/logo-light.png" alt="PropScale — Marketing • Growth • Impact" width="222" height="40" />
+        </a>
+        <p class="tagline">Marketing • Growth • Impact.</p>
+        <p class="brand-description">A dedicated real estate marketing and growth agency connecting developers, luxury properties, and brokers with qualified buyers.</p>
+        <div class="social-links" aria-label="Social media">
+          {social.map(item => {
+            const IconTag = item.url ? 'a' : 'span';
+            return (
+              <IconTag class="social-icon" href={item.url || undefined} aria-label={item.url ? item.name : item.name + ' (profile not configured)'} title={item.url ? item.name : item.name + ' — profile not configured'} target={item.url ? '_blank' : undefined} rel={item.url ? 'noopener noreferrer' : undefined}>
+                {item.icon === 'linkedin' && <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 8.2H2V22h3.2V8.2ZM3.6 2a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 3.6 2ZM22 13.6c0-4.2-2.3-5.7-4.7-5.7-2 0-2.9 1-3.4 1.8V8.2h-3.2V22h3.2v-7.7c0-2 1-3 2.6-3 1.5 0 2.3 1 2.3 3V22H22Z"/></svg>}
+                {item.icon === 'instagram' && <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>}
+                {item.icon === 'facebook' && <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.5-3.5H14V7.2c0-1 .3-1.7 1.8-1.7H18V2.3C17.6 2.1 16.5 2 15.2 2c-3 0-5 1.8-5 5.1v2.4H7V13h3.2v9Z"/></svg>}
+                {item.icon === 'youtube' && <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="m10 9 5 3-5 3z" fill="#101318"/></svg>}
+              </IconTag>
+            );
+          })}
+        </div>
+      </div>
+      {columns.map(({ title, links }) => (
+        <nav class="footer-column" aria-label={title}>
+          <h3>{title}</h3>
+          <ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+      ))}
+      <div class="footer-column contact">
+        <h3>Get in Touch</h3>
+        <ul>
+          <li>[Business Email Placeholder]</li>
+          <li>[Phone Number Placeholder]</li>
+          <li>[Office Address Placeholder]</li>
+        </ul>
+        <a href="/contact" class="outline-button">Book a Strategy Call</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PropScale. All Rights Reserved.</p>
+      <nav aria-label="Legal and page links" class="legal-links">
+        {legal.map(([label, href]) => <a href={href}>{label}</a>)}
+        <a href="#top" class="back-top">Back to Top ↑</a>
+      </nav>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">PROPSCALE</div>
+  </div>
+</footer>
+
+<style>
+.site-footer { background: var(--color-primary); color: #C9CDD2; padding: 64px 0 24px; }
+.footer-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 48px; border-bottom: 1px solid #ffffff1c; }
+.footer-cta h2 { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -.035em; }
+.footer-cta .gold-button { padding: 14px 27px; }
+.footer-grid { display: grid; grid-template-columns: 2.15fr repeat(4,1fr); gap: 40px; padding: 54px 0; border-bottom: 1px solid #ffffff1c; }
+.footer-brand img { width: 222px; height: auto; }
+.tagline { color: var(--color-secondary); font-size: 14px; margin: 18px 0 20px; }
+.brand-description { max-width: 330px; font-size: 14px; line-height: 1.6; }
+.social-links { display: flex; gap: 12px; margin-top: 24px; }
+.social-icon { width: 36px; height: 36px; border: 1px solid #ffffff26; border-radius: 7px; display: grid; place-items: center; }
+a.social-icon:hover { border-color: var(--color-secondary); color: var(--color-secondary); }
+.footer-column h3 { color: var(--color-secondary); font-family: var(--font-body); font-weight: 500; font-size: 14px; text-transform: uppercase; margin: 3px 0 18px; letter-spacing: .025em; }
+.footer-column ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.footer-column li { font-size: 14px; line-height: 1.45; }
+.footer-column a:hover, .legal-links a:hover { color: var(--color-secondary); }
+.outline-button { margin-top: 20px; border: 1px solid var(--color-secondary); display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; padding: 12px 15px; font-size: 14px; color: var(--color-secondary); font-weight: 500; text-align: center; white-space: nowrap; }
+.footer-column .outline-button:hover { background: var(--color-secondary); color: var(--color-primary); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 30px 0 12px; font-size: 14px; }
+.legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.back-top { color: var(--color-secondary); white-space: nowrap; }
+.footer-wordmark { font-family: var(--font-heading); font-size: clamp(35px, 11.6vw, 182px); line-height: .95; font-weight: 800; letter-spacing: -.045em; color: transparent; -webkit-text-stroke: 1px #C39B5324; text-align: center; margin-top: 52px; white-space: nowrap; user-select: none; }
+@media(max-width: 1100px) {
+  .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+@media(max-width: 600px) {
+  .site-footer { padding-top: 40px; }
+  .footer-cta { align-items: flex-start; flex-direction: column; padding-bottom: 32px; gap: 18px; }
+  .footer-cta h2 { font-size: 22px; }
+  .footer-grid { padding: 32px 0; gap: 28px 18px; }
+  .footer-column li { font-size: 13px; overflow-wrap: anywhere; }
+  .outline-button { white-space: normal; padding: 10px; font-size: 12px; }
+  .legal-links { gap: 10px 16px; }
+  .footer-bottom { font-size: 12px; }
+  .footer-wordmark { margin-top: 32px; }
+}
+</style>
